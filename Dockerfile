@@ -20,11 +20,7 @@ RUN curl -fsSL https://deb.nodesource.com/setup_14.x \
  | bash - \
  && apt-get install -y --no-install-recommends nodejs
 
-RUN mkdir -p /opt && \
-    cd /opt && \
-    git clone https://github.com/rabix/cwl-svg && \
-    cd cwl-svg && \
-    npm install
-
-WORKDIR /opt/cwl-svg
+COPY . /src
+WORKDIR /src
+RUN npm install
 ENTRYPOINT [ "npm", "start" ]
